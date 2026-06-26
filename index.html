@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#62d68b">
+  <title>Cloud.ru AI Архитектор</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#welcome" data-action="restart" aria-label="Cloud.ru AI Архитектор">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">cloud.ru</span>
+      <span class="brand-product">AI Архитектор</span>
+    </a>
+    <nav class="topnav" aria-label="Основная навигация">
+      <a class="nav-link" href="https://cloud.ru/products" target="_blank" rel="noreferrer">Продукты</a>
+      <a class="nav-link" href="https://cloud.ru/solutions" target="_blank" rel="noreferrer">Решения</a>
+      <a class="nav-link" href="https://cloud.ru/calculator" target="_blank" rel="noreferrer">Цены</a>
+      <a class="nav-link" href="https://cloud.ru/docs" target="_blank" rel="noreferrer">Документация ↗</a>
+      <button class="nav-link" data-action="restart">Новый расчет</button>
+      <button class="nav-link" data-action="show-history">Мои проекты</button>
+      <button class="icon-button" data-action="toggle-help" aria-label="Помощь">?</button>
+      <button class="contact-button" data-action="open-expert">Связаться с нами</button>
+      <button class="avatar" data-action="show-profile" aria-label="Профиль пользователя">АК</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="welcome" class="screen active">
+      <div class="hero-orb orb-one"></div>
+      <div class="hero-orb orb-two"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Cloud.ru Evolution · AI-помощник</div>
+        <h1>Умное облако<br><em>с AI-архитектором</em></h1>
+        <p class="hero-lead">Подберем инфраструктуру под вашу задачу, объясним назначение каждого сервиса и покажем прозрачную стоимость.</p>
+        <div class="hero-note">
+          <span>AI-агент Cloud.ru для подбора облачной инфраструктуры</span>
+          <p>Опишите задачу своими словами — агент задаст уточняющие вопросы и подготовит варианты конфигурации под нагрузку, бюджет и требования к надежности.</p>
+        </div>
+
+        <form id="start-form" class="prompt-box">
+          <label for="project-description">Что вы хотите запустить?</label>
+          <textarea id="project-description" rows="3" placeholder="Например: SaaS-сервис для команд, 1 000 пользователей в день, нужна PostgreSQL..."></textarea>
+          <div class="prompt-footer">
+            <span class="privacy-note"><span class="status-dot"></span> Данные остаются в защищенном контуре</span>
+            <button class="primary-button" type="submit">Подобрать архитектуру <span>→</span></button>
+          </div>
+        </form>
+
+        <div class="quick-start">
+          <span class="quick-label">Быстрый старт</span>
+          <div class="template-grid">
+            <button class="template-card" data-scenario="web" data-template="Веб-приложение с базой данных для 1 000 активных пользователей в день">
+              <span class="template-icon">WEB</span>
+              <strong>Веб-приложение</strong>
+              <small>Сайт, SaaS или API</small>
+              <span class="template-arrow">↗</span>
+            </button>
+            <button class="template-card" data-scenario="api" data-template="API-сервис для мобильного приложения с PostgreSQL и публичным доступом">
+              <span class="template-icon">API</span>
+              <strong>API-сервис</strong>
+              <small>Backend и интеграции</small>
+              <span class="template-arrow">↗</span>
+            </button>
+            <button class="template-card" data-scenario="ml" data-template="ML-инференс для обработки пользовательских запросов и запуска модели">
+              <span class="template-icon">AI</span>
+              <strong>ML-инференс</strong>
+              <small>Запуск модели</small>
+              <span class="template-arrow">↗</span>
+            </button>
+            <button class="template-card" data-scenario="crm" data-template="Развернуть 1С и CRM для команды из 30 человек с резервным копированием">
+              <span class="template-icon">1C</span>
+              <strong>1С / CRM</strong>
+              <small>Бизнес-системы</small>
+              <span class="template-arrow">↗</span>
+            </button>
+            <button class="template-card" data-scenario="db" data-template="База данных PostgreSQL для веб-сервиса с резервным копированием и мониторингом">
+              <span class="template-icon">DB</span>
+              <strong>База данных</strong>
+              <small>PostgreSQL и бэкапы</small>
+              <span class="template-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <aside class="trust-panel">
+        <div class="trust-visual">
+          <button class="cloud-node node-core" data-action="toggle-help">AI</button>
+          <button class="cloud-node node-a" data-service="database">DB</button>
+          <button class="cloud-node node-b" data-service="network">API</button>
+          <button class="cloud-node node-c" data-service="compute">VM</button>
+          <svg viewBox="0 0 400 320" aria-hidden="true">
+            <path d="M200 160 C130 120, 112 98, 72 78"></path>
+            <path d="M200 160 C272 112, 300 98, 336 72"></path>
+            <path d="M200 160 C150 220, 132 238, 92 258"></path>
+          </svg>
+        </div>
+        <div class="trust-metrics">
+          <div><strong>&lt; 5 мин</strong><span>до готового расчета</span></div>
+          <div><strong>3 варианта</strong><span>под бюджет и рост</span></div>
+          <div><strong>24 / 7</strong><span>эксперт всегда рядом</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="unsupported" class="screen unsupported-screen">
+      <div class="unsupported-card">
+        <span class="eyebrow"><span></span> Помощь эксперта</span>
+        <h2>Сценарий требует уточнения</h2>
+        <p>Для нестандартных задач AI-агент рекомендует передать описание эксперту Cloud.ru, чтобы подобрать конфигурацию точнее.</p>
+        <div class="unsupported-actions">
+          <button class="primary-button" data-action="open-expert">Передать эксперту <span>→</span></button>
+          <button class="secondary-button" data-action="restart">Новый расчет</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions" class="screen workspace-screen">
+      <aside class="progress-rail">
+        <button class="rail-back" data-action="restart">← Назад</button>
+        <div class="progress-title">Новый проект</div>
+        <ol class="steps">
+          <li class="done"><span>1</span><div><strong>Задача</strong><small>Описание проекта</small></div></li>
+          <li class="current"><span>2</span><div><strong>Уточнения</strong><small>4 важных вопроса</small></div></li>
+          <li><span>3</span><div><strong>Варианты</strong><small>Сравнение решений</small></div></li>
+          <li><span>4</span><div><strong>Результат</strong><small>Готовое предложение</small></div></li>
+        </ol>
+        <button class="expert-card" data-action="open-expert">
+          <span class="expert-avatar">А</span>
+          <span><strong>Нужна помощь?</strong><small>Передать диалог эксперту</small></span>
+          <b>→</b>
+        </button>
+      </aside>
+
+      <div class="conversation">
+        <div class="conversation-head">
+          <div>
+            <span class="live-badge"><i></i> AI анализирует задачу</span>
+            <h2>Почти готово. Уточню детали</h2>
+            <p>Ответы помогут не переплачивать за лишние ресурсы.</p>
+            <p class="question-hint">Я задам несколько коротких вопросов, чтобы точнее рассчитать нагрузку, хранение данных, отказоустойчивость и бюджет.</p>
+          </div>
+          <span id="question-progress">Вопрос 1 из 3</span>
+        </div>
+        <div id="chat" class="chat"></div>
+        <form id="answer-form" class="answer-box">
+          <input id="answer-input" autocomplete="off" placeholder="Введите ответ...">
+          <button type="submit" class="send-button" aria-label="Отправить">↑</button>
+        </form>
+        <p class="answer-hint">Enter — отправить ответ</p>
+      </div>
+
+      <aside class="context-card">
+        <span class="context-label">Понимание задачи</span>
+        <h3 id="context-title">Веб-приложение</h3>
+        <div class="confidence"><span><i></i></span><strong>Контекст понятен на 72%</strong></div>
+        <dl id="context-list">
+          <div><dt>Тип проекта</dt><dd>Веб-сервис</dd></div>
+          <div><dt>Нагрузка</dt><dd>Уточняется</dd></div>
+          <div><dt>Данные</dt><dd>Уточняется</dd></div>
+          <div><dt>Критичность</dt><dd>Уточняется</dd></div>
+          <div><dt>Бюджет</dt><dd>Уточняется</dd></div>
+        </dl>
+        <p class="context-note">Я покажу состав расчета и объясню каждый параметр в итоговой конфигурации.</p>
+      </aside>
+    </section>
+
+    <section id="loading" class="screen loading-screen">
+      <div class="loader-visual">
+        <div class="loader-ring"></div>
+        <div class="loader-core">AI</div>
+      </div>
+      <span class="eyebrow"><span></span> Расчет конфигурации</span>
+      <h2>Собираю три варианта</h2>
+      <p id="loading-status">Сопоставляю задачу с референсными архитектурами...</p>
+      <div class="loading-track"><i></i></div>
+      <div class="loading-facts">
+        <span>Проверяю параметры и тарифы</span>
+        <span>Ищу разумный запас роста</span>
+        <span>Готовлю пояснения</span>
+      </div>
+    </section>
+
+    <section id="results" class="screen results-screen">
+      <div class="results-head">
+        <div>
+          <button class="text-back" data-action="back-to-questions">← Изменить ответы</button>
+          <span class="eyebrow"><span></span> Расчет готов</span>
+          <h2>Три варианта для вашего проекта</h2>
+          <p>Все варианты справятся с текущей нагрузкой. Отличаются запасом роста и отказоустойчивостью.</p>
+          <div class="calculation-note">
+            <strong>Как формируется расчет</strong>
+            <span>AI-агент учитывает тип нагрузки, ожидаемую аудиторию, требования к отказоустойчивости, хранению данных и бюджету. На основе этих параметров формируются три варианта конфигурации: Базовый, Рабочий и Про.</span>
+          </div>
+        </div>
+        <div class="results-actions">
+          <button class="secondary-button" data-action="compare-configs">Сравнить функции</button>
+          <button class="primary-button" data-action="open-expert">Обсудить с экспертом <span>→</span></button>
+        </div>
+      </div>
+
+      <div id="config-grid" class="config-grid"></div>
+
+      <div class="trust-section">
+        <div class="section-title">
+          <span class="eyebrow"><span></span> Прозрачность</span>
+          <h3>Почему расчету можно доверять</h3>
+        </div>
+        <div class="trust-grid">
+          <article><strong>Прозрачная логика</strong><p>Каждый вариант сопровождается объяснением, почему выбраны такие ресурсы.</p></article>
+          <article><strong>Три уровня конфигурации</strong><p>Можно сравнить минимальный, рекомендуемый и расширенный вариант.</p></article>
+          <article><strong>Проверка экспертом</strong><p>При необходимости расчет можно передать специалисту Cloud.ru.</p></article>
+          <article><strong>Готовый артефакт</strong><p>Результат можно сохранить как PDF и обсудить с командой.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="details" class="screen details-screen">
+      <div class="detail-head">
+        <button class="text-back" data-action="show-results">← Ко всем вариантам</button>
+        <div class="detail-heading">
+          <div>
+            <span id="detail-kicker" class="eyebrow"><span></span> Рекомендуемый вариант</span>
+            <h2 id="detail-name">Рабочий</h2>
+            <p id="detail-description">Сбалансированная конфигурация с запасом роста.</p>
+          </div>
+          <div class="price-block"><small>Стоимость в месяц</small><strong id="detail-price">24 900 ₽</strong><span id="detail-year">≈ 298 800 ₽ в год</span></div>
+        </div>
+      </div>
+      <div class="detail-layout">
+        <div>
+          <div class="tariff-explainer">
+            <div>
+              <span>Для кого подходит</span>
+              <strong id="detail-ideal">Для первой версии и первых пользователей</strong>
+            </div>
+            <div>
+              <span>Главная задача тарифа</span>
+              <strong id="detail-purpose">Запустить продукт без лишних затрат</strong>
+            </div>
+            <div>
+              <span>Компромисс</span>
+              <strong id="detail-tradeoff">Короткий простой при обслуживании</strong>
+            </div>
+          </div>
+          <div class="architecture-card">
+            <div class="section-head"><div><span>Состав решения</span><h3>Архитектура проекта</h3></div><button class="tiny-button" data-action="toggle-explanations">Скрыть пояснения</button></div>
+            <div id="resource-list" class="resource-list"></div>
+          </div>
+        </div>
+        <aside class="summary-card">
+          <span class="summary-label">Ваш результат</span>
+          <h3>Готов к обсуждению</h3>
+          <p>Скачайте предложение или передайте расчет специалисту Cloud.ru вместе с контекстом диалога.</p>
+          <div class="summary-stat"><span>Ожидаемая нагрузка</span><strong id="summary-load">до 5 000 польз./день</strong></div>
+          <div class="summary-stat"><span>Запас роста</span><strong id="summary-growth">x5 без миграции</strong></div>
+          <button class="primary-button full" data-action="download-proposal">Скачать предложение <span>↓</span></button>
+          <button class="secondary-button full" data-action="open-expert">Проверить у эксперта Cloud.ru</button>
+          <small class="summary-small">PDF сформируется на основе этого расчета</small>
+        </aside>
+      </div>
+    </section>
+
+    <section id="success" class="screen success-screen">
+      <div class="success-mark">✓</div>
+      <span class="eyebrow"><span></span> Предложение готово</span>
+      <h2>Расчет сохранен</h2>
+      <p>Предложение сформировано на основе выбранной конфигурации. Его можно сохранить, обсудить с командой или передать специалисту Cloud.ru.</p>
+      <div class="success-file">
+        <span class="file-icon">PDF</span>
+        <div><strong id="success-filename">Cloud.ru_Рабочий_расчет.pdf</strong><small id="success-filesize">4 сервиса · тарифы и параметры расчета</small></div>
+        <button data-action="download-again">↓</button>
+      </div>
+      <div class="success-actions">
+        <button class="primary-button" data-action="restart">Новый расчет <span>→</span></button>
+        <button class="secondary-button" data-action="show-results">Вернуться к вариантам</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="expert-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-action="close-modal" aria-label="Закрыть">×</button>
+      <span class="expert-avatar large">А</span>
+      <span class="eyebrow"><span></span> Эксперт Cloud.ru</span>
+      <h2 id="modal-title">Передать контекст специалисту?</h2>
+      <p>Эксперт получит описание проекта, ваши ответы и выбранную конфигурацию. Повторять ничего не придется.</p>
+      <form id="expert-form">
+        <label>Рабочая почта<input type="email" required placeholder="name@company.ru"></label>
+        <label>Как удобнее связаться?
+          <select><option>Письмо на почту</option><option>Звонок</option><option>Telegram</option></select>
+        </label>
+        <button type="submit" class="primary-button full">Передать эксперту <span>→</span></button>
+      </form>
+    </div>
+  </div>
+
+  <div id="info-modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+      <button class="modal-close" data-action="close-info-modal" aria-label="Закрыть">×</button>
+      <span id="info-modal-kicker" class="eyebrow"><span></span> Cloud.ru Evolution</span>
+      <h2 id="info-modal-title">Подробная информация</h2>
+      <div id="info-modal-content" class="info-modal-content"></div>
+      <div id="info-modal-actions" class="info-modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
